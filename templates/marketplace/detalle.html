@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.title }}{% endblock %}
+
+{% block content %}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  margin: 0;
+  padding: 0;
+}
+
+.product-detail {
+  max-width: 850px;
+  margin: 60px auto;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  text-align: center;
+  animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.product-detail img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.product-detail h1 {
+  font-size: 2.5em;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.product-detail .price {
+  font-size: 1.8em;
+  color: #e67e22;
+  margin-bottom: 10px;
+}
+
+.product-detail .category {
+  font-size: 1em;
+  color: #7f8c8d;
+  margin-bottom: 20px;
+}
+
+.product-detail p.description {
+  font-size: 1.2em;
+  color: #34495e;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.product-detail p.author {
+  font-size: 0.95em;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.product-detail .btn {
+  display: inline-block;
+  margin: 10px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #3498db, #9b59b6);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-detail .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.product-detail .btn.delete {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+</style>
+
+<section class="product-detail">
+    <img src="{{ product.image.url }}" alt="{{ product.title }}">
+    <h1>{{ product.title }}</h1>
+    <p class="price">${{ product.price }}</p>
+    <p class="category"><strong>Categoría:</strong> {{ product.categoria.nombre }}</p>
+    <p class="description">{{ product.descripcion }}</p>
+    <p class="author"><strong>Publicado por:</strong> {{ product.author.username }}</p>
+
+    <a href="{% url 'home' %}" class="btn">← Volver al inicio</a>
+
+    {% if user.is_authenticated and user == product.author %}
+        <a href="{% url 'editar' product.pk %}" class="btn">✏️ Editar</a>
+        <a href="{% url 'eliminar' product.pk %}" class="btn delete">🗑️ Eliminar</a>
+    {% endif %}
+</section>
+{% endblock %}

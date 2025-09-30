@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Eliminar publicación{% endblock %}
+
+{% block content %}
+<style>
+.delete-container {
+  max-width: 600px;
+  margin: 80px auto;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.delete-container h2 {
+  font-size: 2em;
+  color: #e74c3c;
+  margin-bottom: 20px;
+}
+
+.delete-container p {
+  font-size: 1.1em;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.delete-container form button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.delete-container form button:hover {
+  transform: scale(1.05);
+}
+</style>
+
+<div class="delete-container">
+  <h2>¿Estás seguro?</h2>
+  <p>Esta acción eliminará la publicación <strong>{{ product.title }}</strong> de forma permanente.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Sí, eliminar</button>
+  </form>
+</div>
+{% endblock %}
